@@ -1,0 +1,889 @@
+[gd_scene format=3 uid="uid://dn18yoo2lhm1d"]
+
+[ext_resource type="Script" uid="uid://clc7lis3xt56w" path="res://scripts/main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://unomjhw557yv" path="res://scenes/boid.tscn" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cmmgy84sltd4a" path="res://assets/underwater-skybox.png" id="2_1bvp3"]
+[ext_resource type="Script" uid="uid://3ngtao8lfuge" path="res://scripts/boid.gd" id="4_o6xl0"]
+[ext_resource type="Shader" uid="uid://beilob65ceanj" path="res://shaders/taurus.gdshader" id="5_4c57u"]
+[ext_resource type="Shader" uid="uid://vrst2qugabiu" path="res://shaders/rd.gdshader" id="8_5vw27"]
+[ext_resource type="Texture2D" uid="uid://bd4y54fyxsw63" path="res://assets/rd-test.png" id="9_kek77"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_lquwl"]
+panorama = ExtResource("2_1bvp3")
+
+[sub_resource type="Sky" id="Sky_7mycd"]
+sky_material = SubResource("PanoramaSkyMaterial_lquwl")
+
+[sub_resource type="Environment" id="Environment_272bh"]
+background_mode = 2
+sky = SubResource("Sky_7mycd")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.95
+glow_bloom = 0.1
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.005
+volumetric_fog_albedo = Color(0, 0, 0, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_o6xl0"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_efxa6"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_4c57u")
+shader_parameter/input_texture = SubResource("ViewportTexture_o6xl0")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_tipki"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4c57u"]
+resource_local_to_scene = true
+shader = ExtResource("8_5vw27")
+shader_parameter/input_texture = SubResource("ViewportTexture_tipki")
+shader_parameter/origin_texture = ExtResource("9_kek77")
+shader_parameter/clear = false
+shader_parameter/size = 512.0
+shader_parameter/diffusion_a = 0.56
+shader_parameter/diffusion_b = 0.54
+shader_parameter/feed = 0.145
+shader_parameter/kill = 0.012
+shader_parameter/delta = 2.3449999999999998
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_85g3d"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_choun"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_85g3d")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ya4ey"]
+material = SubResource("StandardMaterial3D_choun")
+
+[node name="Main" type="Node3D" unique_id=284564327 node_paths=PackedStringArray("flock", "boids_container", "world_container")]
+script = ExtResource("1_0xm2m")
+flock = [NodePath("BoidsContainer/@Node3D@41914"), NodePath("BoidsContainer/@Node3D@41921"), NodePath("BoidsContainer/@Node3D@41928"), NodePath("BoidsContainer/@Node3D@41935"), NodePath("BoidsContainer/@Node3D@41942"), NodePath("BoidsContainer/@Node3D@41949"), NodePath("BoidsContainer/@Node3D@41956"), NodePath("BoidsContainer/@Node3D@41963"), NodePath("BoidsContainer/@Node3D@41970"), NodePath("BoidsContainer/@Node3D@41977"), NodePath("BoidsContainer/@Node3D@41984"), NodePath("BoidsContainer/@Node3D@41991"), NodePath("BoidsContainer/@Node3D@41998"), NodePath("BoidsContainer/@Node3D@42005"), NodePath("BoidsContainer/@Node3D@42012"), NodePath("BoidsContainer/@Node3D@42019"), NodePath("BoidsContainer/@Node3D@42026"), NodePath("BoidsContainer/@Node3D@42033"), NodePath("BoidsContainer/@Node3D@42040"), NodePath("BoidsContainer/@Node3D@42047"), NodePath("BoidsContainer/@Node3D@42054"), NodePath("BoidsContainer/@Node3D@42061"), NodePath("BoidsContainer/@Node3D@42068"), NodePath("BoidsContainer/@Node3D@42075"), NodePath("BoidsContainer/@Node3D@42082"), NodePath("BoidsContainer/@Node3D@42089"), NodePath("BoidsContainer/@Node3D@42096"), NodePath("BoidsContainer/@Node3D@42103"), NodePath("BoidsContainer/@Node3D@42110"), NodePath("BoidsContainer/@Node3D@42117"), NodePath("BoidsContainer/@Node3D@42124"), NodePath("BoidsContainer/@Node3D@42131"), NodePath("BoidsContainer/@Node3D@42138"), NodePath("BoidsContainer/@Node3D@42145"), NodePath("BoidsContainer/@Node3D@42152"), NodePath("BoidsContainer/@Node3D@42159"), NodePath("BoidsContainer/@Node3D@42166"), NodePath("BoidsContainer/@Node3D@42173"), NodePath("BoidsContainer/@Node3D@42180"), NodePath("BoidsContainer/@Node3D@42187"), NodePath("BoidsContainer/@Node3D@42194"), NodePath("BoidsContainer/@Node3D@42201"), NodePath("BoidsContainer/@Node3D@42208"), NodePath("BoidsContainer/@Node3D@42215"), NodePath("BoidsContainer/@Node3D@42222"), NodePath("BoidsContainer/@Node3D@42229"), NodePath("BoidsContainer/@Node3D@42236"), NodePath("BoidsContainer/@Node3D@42243"), NodePath("BoidsContainer/@Node3D@42250"), NodePath("BoidsContainer/@Node3D@42257"), NodePath("BoidsContainer/@Node3D@42264"), NodePath("BoidsContainer/@Node3D@42271"), NodePath("BoidsContainer/@Node3D@42278"), NodePath("BoidsContainer/@Node3D@42285"), NodePath("BoidsContainer/@Node3D@42292"), NodePath("BoidsContainer/@Node3D@42299"), NodePath("BoidsContainer/@Node3D@42306"), NodePath("BoidsContainer/@Node3D@42313"), NodePath("BoidsContainer/@Node3D@42320"), NodePath("BoidsContainer/@Node3D@42327"), NodePath("BoidsContainer/@Node3D@42334"), NodePath("BoidsContainer/@Node3D@42341"), NodePath("BoidsContainer/@Node3D@42348"), NodePath("BoidsContainer/@Node3D@42355"), NodePath("BoidsContainer/@Node3D@42362"), NodePath("BoidsContainer/@Node3D@42369"), NodePath("BoidsContainer/@Node3D@42376"), NodePath("BoidsContainer/@Node3D@42383"), NodePath("BoidsContainer/@Node3D@42390"), NodePath("BoidsContainer/@Node3D@42397"), NodePath("BoidsContainer/@Node3D@42404"), NodePath("BoidsContainer/@Node3D@42411"), NodePath("BoidsContainer/@Node3D@42418"), NodePath("BoidsContainer/@Node3D@42425"), NodePath("BoidsContainer/@Node3D@42432"), NodePath("BoidsContainer/@Node3D@42439"), NodePath("BoidsContainer/@Node3D@42446"), NodePath("BoidsContainer/@Node3D@42453"), NodePath("BoidsContainer/@Node3D@42460"), NodePath("BoidsContainer/@Node3D@42467"), NodePath("BoidsContainer/@Node3D@42474"), NodePath("BoidsContainer/@Node3D@42481"), NodePath("BoidsContainer/@Node3D@42488"), NodePath("BoidsContainer/@Node3D@42495"), NodePath("BoidsContainer/@Node3D@42502"), NodePath("BoidsContainer/@Node3D@42509"), NodePath("BoidsContainer/@Node3D@42516"), NodePath("BoidsContainer/@Node3D@42523"), NodePath("BoidsContainer/@Node3D@42530"), NodePath("BoidsContainer/@Node3D@42537"), NodePath("BoidsContainer/@Node3D@42544"), NodePath("BoidsContainer/@Node3D@42551"), NodePath("BoidsContainer/@Node3D@42558"), NodePath("BoidsContainer/@Node3D@42565"), NodePath("BoidsContainer/@Node3D@42572"), NodePath("BoidsContainer/@Node3D@42579"), NodePath("BoidsContainer/@Node3D@42586"), NodePath("BoidsContainer/@Node3D@42593"), NodePath("BoidsContainer/@Node3D@42600"), NodePath("BoidsContainer/@Node3D@42607"), NodePath("BoidsContainer/@Node3D@42614"), NodePath("BoidsContainer/@Node3D@42621"), NodePath("BoidsContainer/@Node3D@42628"), NodePath("BoidsContainer/@Node3D@42635"), NodePath("BoidsContainer/@Node3D@42642"), NodePath("BoidsContainer/@Node3D@42649"), NodePath("BoidsContainer/@Node3D@42656"), NodePath("BoidsContainer/@Node3D@42663"), NodePath("BoidsContainer/@Node3D@42670"), NodePath("BoidsContainer/@Node3D@42677"), NodePath("BoidsContainer/@Node3D@42684"), NodePath("BoidsContainer/@Node3D@42691"), NodePath("BoidsContainer/@Node3D@42698"), NodePath("BoidsContainer/@Node3D@42705"), NodePath("BoidsContainer/@Node3D@42712"), NodePath("BoidsContainer/@Node3D@42719"), NodePath("BoidsContainer/@Node3D@42726"), NodePath("BoidsContainer/@Node3D@42733"), NodePath("BoidsContainer/@Node3D@42740"), NodePath("BoidsContainer/@Node3D@42747"), NodePath("BoidsContainer/@Node3D@42754"), NodePath("BoidsContainer/@Node3D@42761"), NodePath("BoidsContainer/@Node3D@42768"), NodePath("BoidsContainer/@Node3D@42775"), NodePath("BoidsContainer/@Node3D@42782"), NodePath("BoidsContainer/@Node3D@42789"), NodePath("BoidsContainer/@Node3D@42796"), NodePath("BoidsContainer/@Node3D@42803"), NodePath("BoidsContainer/@Node3D@42810"), NodePath("BoidsContainer/@Node3D@42817"), NodePath("BoidsContainer/@Node3D@42824"), NodePath("BoidsContainer/@Node3D@42831"), NodePath("BoidsContainer/@Node3D@42838"), NodePath("BoidsContainer/@Node3D@42845"), NodePath("BoidsContainer/@Node3D@42852"), NodePath("BoidsContainer/@Node3D@42859"), NodePath("BoidsContainer/@Node3D@42866"), NodePath("BoidsContainer/@Node3D@42873"), NodePath("BoidsContainer/@Node3D@42880"), NodePath("BoidsContainer/@Node3D@42887"), NodePath("BoidsContainer/@Node3D@42894"), NodePath("BoidsContainer/@Node3D@42901"), NodePath("BoidsContainer/@Node3D@42908"), NodePath("BoidsContainer/@Node3D@42915"), NodePath("BoidsContainer/@Node3D@42922"), NodePath("BoidsContainer/@Node3D@42929"), NodePath("BoidsContainer/@Node3D@42936"), NodePath("BoidsContainer/@Node3D@42943"), NodePath("BoidsContainer/@Node3D@42950"), NodePath("BoidsContainer/@Node3D@42957")]
+boids_count = 150
+boid_speed = 20.0
+boid_rotation_speed = 6.0
+boid_min_distance = 10
+boid_cohesion_factor = 0.5
+boid_alignment_factor = 2.0
+boids_container = NodePath("BoidsContainer")
+environment_size = 150.0
+environment_inner_size = 80.0
+poisson_disc_max_tries = 30.0
+poisson_disc_max_total_tries = 250.0
+poisson_min_size = 5.0
+poisson_max_size = 10.0
+world_container = NodePath("World")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=768575398]
+environment = SubResource("Environment_272bh")
+
+[node name="BoidsContainer" type="Node3D" parent="." unique_id=770924196]
+visible = false
+
+[node name="@Node3D@41914" type="Node3D" parent="BoidsContainer" unique_id=1153663969 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.7871747, 0.19734704, 0.58430314, 0, 0.94742113, -0.31998932, -0.6167301, 0.2518875, 0.74578595, 8.611656, -11.008723, 5.2949576)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.58430314, 0.31998932, -0.74578595)
+
+[node name="@Node3D@41921" type="Node3D" parent="BoidsContainer" unique_id=1452415181 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.4616645, 0.39595613, -0.7937787, 0, 0.89484763, 0.44637176, 0.8870546, 0.206074, -0.41311938, 53.99967, -16.364737, 4.9730906)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.79377896, -0.44637176, 0.41311893)
+
+[node name="@Node3D@41928" type="Node3D" parent="BoidsContainer" unique_id=981371171 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.017410276, -0.22870213, 0.97334075, 0, 0.97348833, 0.2287368, -0.9998484, 0.003982371, -0.016948702, 19.137762, -26.059599, 18.926426)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9733407, -0.228737, 0.016947845)
+
+[node name="@Node3D@41935" type="Node3D" parent="BoidsContainer" unique_id=1641802034 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.44461855, -0.2874845, 0.8483319, 0, 0.947095, 0.32095352, -0.89572, 0.1427019, -0.421096, 36.56685, 36.861595, -14.466773)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.8483314, -0.32095516, 0.42109567)
+
+[node name="@Node3D@41942" type="Node3D" parent="BoidsContainer" unique_id=1047092153 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.97588104, -0.050883055, 0.2122899, 0, 0.9724564, 0.23308478, -0.21830274, -0.22746305, 0.9490017, -16.847734, 8.01046, 49.537285)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.21228984, -0.23308448, -0.94900197)
+
+[node name="@Node3D@41949" type="Node3D" parent="BoidsContainer" unique_id=654865693 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7521319, -0.15928891, 0.6394721, 0, 0.9703489, 0.24170843, -0.6590126, 0.18179663, -0.72983027, 36.88224, -26.575125, 7.165891)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.6394712, -0.24170844, 0.7298312)
+
+[node name="@Node3D@41956" type="Node3D" parent="BoidsContainer" unique_id=57756802 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.62487245, -0.06373271, 0.7781211, 0, 0.9966625, 0.08163253, -0.78072685, 0.051009923, -0.6227869, 34.43499, -27.51605, 38.618004)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.7781218, -0.08163198, 0.6227861)
+
+[node name="@Node3D@41963" type="Node3D" parent="BoidsContainer" unique_id=1747599115 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.62198675, -0.58356285, 0.52209854, 0, 0.6667689, 0.74526453, -0.78302777, 0.46354467, -0.41472143, 51.411663, -0.97991085, 14.818468)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.52209884, -0.7452645, 0.41472128)
+
+[node name="@Node3D@41970" type="Node3D" parent="BoidsContainer" unique_id=2023940500 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.78982514, 0.3705272, 0.48875952, 0, 0.7968921, -0.6041217, -0.6133321, -0.4771505, -0.62940544, -3.2983682, -35.89505, 51.618942)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.4887601, 0.6041212, 0.6294053)
+
+[node name="@Node3D@41977" type="Node3D" parent="BoidsContainer" unique_id=1023943959 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.017824378, 0.19631544, -0.9803788, 0, 0.98053455, 0.19634663, 0.99984115, -0.0034997563, 0.01747742, 46.06691, 19.178095, 0.53254664)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.98037887, -0.19634643, -0.017477361)
+
+[node name="@Node3D@41984" type="Node3D" parent="BoidsContainer" unique_id=1335123604 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.52480793, 0.45477152, -0.7195551, 0, 0.8453214, 0.53425807, 0.85122067, 0.28038287, -0.44363138, 13.154445, 12.876563, -9.994236)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.71955526, -0.53425837, 0.44363073)
+
+[node name="@Node3D@41991" type="Node3D" parent="BoidsContainer" unique_id=1517795828 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.25783992, 0.042455677, -0.9652544, 0, 0.9990341, 0.043941442, 0.96618766, 0.011329858, -0.25759086, 49.91589, -9.903328, 54.74442)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.96525395, -0.043941755, 0.25759256)
+
+[node name="@Node3D@41998" type="Node3D" parent="BoidsContainer" unique_id=344142371 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.00077943393, 0.24671368, 0.969088, 0, 0.9690883, -0.24671376, -0.99999964, -0.00019229708, -0.0007553404, 25.026678, 20.128567, -12.649562)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9690879, 0.2467144, 0.00075555657)
+
+[node name="@Node3D@42005" type="Node3D" parent="BoidsContainer" unique_id=153982960 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.25781158, 0.33573157, -0.9059898, 0, 0.9376882, 0.34747797, 0.9661952, 0.089583844, -0.24174687, -7.966994, 15.499719, 0.61442447)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9059897, -0.3474784, 0.24174675)
+
+[node name="@Node3D@42012" type="Node3D" parent="BoidsContainer" unique_id=18074145 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.16064557, 0.32938713, -0.9304284, 0, 0.94267166, 0.33372146, 0.98701215, 0.053610876, -0.15143603, 56.294178, -19.686958, 56.27817)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9304286, -0.33372104, 0.15143648)
+
+[node name="@Node3D@42019" type="Node3D" parent="BoidsContainer" unique_id=82102258 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.8912167, 0.3009012, 0.33939835, 0, 0.7482693, -0.663395, -0.4535778, -0.5912286, -0.6668702, 1.7487094, -29.161718, 56.60818)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.33939826, 0.6633945, 0.6668708)
+
+[node name="@Node3D@42026" type="Node3D" parent="BoidsContainer" unique_id=2073969293 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.8570193, 0.34495515, 0.38278428, 0, 0.74286044, -0.66944635, -0.51528424, -0.57372844, -0.63664573, -1.9644024, -27.63758, 58.092907)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.38278463, 0.66944605, 0.6366458)
+
+[node name="@Node3D@42033" type="Node3D" parent="BoidsContainer" unique_id=293502527 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.14851482, 0.24163672, -0.95893437, 0, 0.969688, 0.24434648, 0.98891014, -0.036289077, 0.14401306, 38.704994, 13.013166, -0.93764824)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.95893425, -0.24434672, -0.1440132)
+
+[node name="@Node3D@42040" type="Node3D" parent="BoidsContainer" unique_id=1118357730 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.1256523, 0.4874898, -0.8640401, 0, 0.87094283, 0.49138433, 0.9920744, 0.06174357, -0.10943597, 34.383846, 2.994698, 13.759498)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.86404, -0.49138442, 0.109435864)
+
+[node name="@Node3D@42047" type="Node3D" parent="BoidsContainer" unique_id=623486193 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.938191, 0.26335287, 0.22459504, 0, 0.6488973, -0.760876, -0.346118, -0.71384704, -0.6087896, 15.442141, -27.843771, -17.8743)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.22459497, 0.760876, 0.6087897)
+
+[node name="@Node3D@42054" type="Node3D" parent="BoidsContainer" unique_id=1592961519 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.98277104, -0.12072174, -0.13995479, 0, 0.7572198, -0.65316015, 0.18482716, 0.64190686, 0.7441737, -2.8669403, 8.447033, 0.44697356)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.13995476, 0.6531599, -0.7441738)
+
+[node name="@Node3D@42061" type="Node3D" parent="BoidsContainer" unique_id=1251053444 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.42996886, 0.27751645, -0.8591341, 0, 0.9515867, 0.30738038, 0.90284365, -0.132164, 0.4091527, 24.79867, -0.9113101, 5.6706967)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.859134, -0.30738053, -0.40915293)
+
+[node name="@Node3D@42068" type="Node3D" parent="BoidsContainer" unique_id=347995053 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.4162834, 0.100162104, 0.90370107, 0, 0.99391377, -0.110160865, -0.9092349, -0.04585814, -0.4137498, 3.0645518, 17.955914, -22.226063)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.90370077, 0.11016106, 0.41375053)
+
+[node name="@Node3D@42075" type="Node3D" parent="BoidsContainer" unique_id=357770382 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.086032525, 0.18469165, 0.97902364, 0, 0.982667, -0.18537897, -0.99629235, -0.01594862, -0.08454132, -5.919502, 15.2044, -21.139473)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9790238, 0.18537901, 0.08454054)
+
+[node name="@Node3D@42082" type="Node3D" parent="BoidsContainer" unique_id=1783757850 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.38892093, -0.42200503, -0.81893355, 0, 0.888917, -0.4580682, 0.92127115, 0.17815232, 0.3457184, 27.891296, 1.6928977, -10.300367)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.8189339, 0.45806813, -0.345718)
+
+[node name="@Node3D@42089" type="Node3D" parent="BoidsContainer" unique_id=970877203 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.8848859, -0.008783286, -0.46572495, 0, 0.99982214, -0.018856032, 0.4658078, -0.016685437, -0.8847285, 0.41885197, -18.45982, -17.70766)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.4657253, 0.018856756, 0.88472843)
+
+[node name="@Node3D@42096" type="Node3D" parent="BoidsContainer" unique_id=1441455246 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.1408586, 0.10664506, -0.98426914, 0, 0.9941814, 0.10771905, 0.99002975, 0.015173155, -0.14003901, 36.195976, 7.1729317, -0.630288)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9842692, -0.10771901, 0.14003883)
+
+[node name="@Node3D@42103" type="Node3D" parent="BoidsContainer" unique_id=548338241 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.53191006, 0.46670815, 0.7065799, 0, 0.83441097, -0.55114275, -0.84680086, -0.29315838, -0.4438316, -23.004704, -39.03314, 53.970547)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.706581, 0.5511419, 0.443831)
+
+[node name="@Node3D@42110" type="Node3D" parent="BoidsContainer" unique_id=786398878 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.9477467, -0.19570063, -0.25194737, 0, 0.7897446, -0.61343575, 0.31902385, 0.5813817, 0.7484779, -16.715235, -23.784218, 27.25375)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.25194728, 0.6134366, -0.7484772)
+
+[node name="@Node3D@42117" type="Node3D" parent="BoidsContainer" unique_id=1256279157 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.40176615, 0.24080883, -0.88351285, 0, 0.9648051, 0.2629657, 0.9157423, 0.10565072, -0.38762602, 50.925293, -13.593928, 62.178406)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.8835131, -0.2629664, 0.38762516)
+
+[node name="@Node3D@42124" type="Node3D" parent="BoidsContainer" unique_id=1436337370 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.85361725, -0.38790256, -0.34766254, 0, 0.66742563, -0.7446765, 0.5209008, -0.6356687, -0.56972605, 10.182834, -4.1918287, 65.77236)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.3476617, 0.7446751, 0.56972826)
+
+[node name="@Node3D@42131" type="Node3D" parent="BoidsContainer" unique_id=1199496453 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.8181932, 0.415537, 0.39735234, 0, 0.6911156, -0.7227442, -0.57494336, -0.5913444, -0.5654661, 12.461954, -15.572557, -11.962442)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.3973526, 0.7227443, 0.56546575)
+
+[node name="@Node3D@42138" type="Node3D" parent="BoidsContainer" unique_id=422199023 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.27512708, -0.32703874, -0.90407443, 0, 0.94036514, -0.3401665, 0.96140784, 0.09358902, 0.2587199, -0.75479656, 1.5619467, -7.019067)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9040745, 0.34016654, -0.25871968)
+
+[node name="@Node3D@42145" type="Node3D" parent="BoidsContainer" unique_id=1406875633 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9516557, 0.13396442, -0.2764145, 0, 0.899884, 0.43612918, 0.30716684, 0.4150448, -0.8563797, -17.655596, 3.7251794, -34.906788)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.27641565, -0.4361295, 0.8563793)
+
+[node name="@Node3D@42152" type="Node3D" parent="BoidsContainer" unique_id=1284812614 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.936118, 0.20811714, 0.28349656, 0, 0.806107, -0.5917697, -0.35168603, -0.5539663, -0.75461125, 20.609257, -27.220966, 35.656357)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.2834967, 0.5917701, 0.754611)
+
+[node name="@Node3D@42159" type="Node3D" parent="BoidsContainer" unique_id=1026649373 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.13611789, -0.4308998, 0.89207476, 0, 0.9004556, 0.434948, -0.9906927, 0.059204202, -0.122568116, 44.029373, 34.021687, -2.8242912)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.8920749, -0.43494755, 0.122568235)
+
+[node name="@Node3D@42166" type="Node3D" parent="BoidsContainer" unique_id=2031564326 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9979743, -0.045065224, -0.04490477, 0, 0.7058445, -0.7083667, 0.063618496, -0.7069317, -0.70441467, 19.242823, -20.549017, 37.921204)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.044905324, 0.70836616, 0.7044152)
+
+[node name="@Node3D@42173" type="Node3D" parent="BoidsContainer" unique_id=1185951506 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.13166405, 0.06273865, -0.98930705, 0, 0.9979952, 0.06328963, 0.9912944, 0.008332969, -0.1314001, 17.60706, 5.392354, -1.5040804)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9893071, -0.06328986, 0.13140008)
+
+[node name="@Node3D@42180" type="Node3D" parent="BoidsContainer" unique_id=1974847227 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.39553034, 0.16677316, -0.90318465, 0, 0.9833761, 0.18158051, 0.9184529, 0.0718206, -0.3889551, -11.262466, 12.525885, -4.776963)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.90318465, -0.18158029, 0.38895518)
+
+[node name="@Node3D@42187" type="Node3D" parent="BoidsContainer" unique_id=1415833707 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.41629466, 0.2841135, -0.86370033, 0, 0.9499253, 0.3124771, 0.9092297, 0.13008256, -0.39544886, -3.0031478, 20.657316, -2.6153953)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.86370033, -0.3124772, 0.39544883)
+
+[node name="@Node3D@42194" type="Node3D" parent="BoidsContainer" unique_id=240537355 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.5248098, 0.1681698, -0.8344421, 0, 0.98029006, 0.19756338, 0.85121953, -0.10368319, 0.5144658, 9.688085, 40.00417, -50.733555)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.83444166, -0.19756384, -0.5144664)
+
+[node name="@Node3D@42201" type="Node3D" parent="BoidsContainer" unique_id=1955042755 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.70967305, -0.3562223, -0.60784024, 0, 0.86275846, -0.5056162, 0.70453113, -0.35882214, -0.6122765, 0.9877819, -12.3564415, -7.8948917)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.6078403, 0.5056162, 0.6122764)
+
+[node name="@Node3D@42208" type="Node3D" parent="BoidsContainer" unique_id=5001172 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.003994021, -0.001930221, 0.99999017, 0, 0.99999815, 0.0019302364, -0.999992, 7.709405e-06, -0.0039940136, -28.11975, -48.260815, 38.365437)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9999902, -0.0019320527, 0.003994722)
+
+[node name="@Node3D@42215" type="Node3D" parent="BoidsContainer" unique_id=627755786 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.81467324, 0.3613097, 0.45361084, 0, 0.7821952, -0.62303346, -0.57992023, -0.5075687, -0.6372335, -5.7202444, -32.325993, 54.633976)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.4536109, 0.6230339, 0.637233)
+
+[node name="@Node3D@42222" type="Node3D" parent="BoidsContainer" unique_id=498563728 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.33018517, -0.013664864, -0.94381726, 0, 0.9998952, -0.014476778, 0.9439161, 0.004780018, 0.3301506, 8.125284, 37.36413, -52.92231)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9438173, 0.014477233, -0.33015066)
+
+[node name="@Node3D@42229" type="Node3D" parent="BoidsContainer" unique_id=1521915277 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.99864364, -0.049054574, 0.017448427, 0, 0.33512557, 0.9421735, -0.05206533, 0.94089556, -0.33467105, 17.047155, 21.616922, 40.550735)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.017448002, -0.9421737, 0.33467034)
+
+[node name="@Node3D@42236" type="Node3D" parent="BoidsContainer" unique_id=408733826 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7131528, 0.40185872, 0.574389, 0, 0.81937504, -0.57325786, -0.7010086, -0.40882048, -0.5843396, -9.925976, -38.22658, 49.670017)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.57438886, 0.5732592, 0.58433825)
+
+[node name="@Node3D@42243" type="Node3D" parent="BoidsContainer" unique_id=684192264 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.9535085, 0.1598457, 0.25548166, 0, 0.8477452, -0.53040373, -0.3013661, 0.50574446, 0.8083322, 62.72078, -3.3468766, -21.809732)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.25548008, 0.5304038, -0.8083327)
+
+[node name="@Node3D@42250" type="Node3D" parent="BoidsContainer" unique_id=1989942591 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.99876726, -0.04102344, -0.027944066, 0, 0.56297284, -0.8264754, 0.04963661, -0.8254566, -0.56227887, 3.2358887, -22.331556, 62.06085)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.027944189, 0.8264744, 0.5622804)
+
+[node name="@Node3D@42257" type="Node3D" parent="BoidsContainer" unique_id=1411621760 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.29608396, 0.338018, -0.8933522, 0, 0.9352887, 0.35388553, 0.95516187, 0.10477984, -0.276924, 37.45592, -20.550823, 53.0663)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.89335185, -0.35388577, 0.27692488)
+
+[node name="@Node3D@42264" type="Node3D" parent="BoidsContainer" unique_id=767767304 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.029751603, 0.18582422, -0.98213243, 0, 0.9825674, 0.18590651, 0.9995573, 0.0055310167, -0.029232956, 35.693264, 13.405298, 12.129143)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.98213243, -0.18590659, 0.029233247)
+
+[node name="@Node3D@42271" type="Node3D" parent="BoidsContainer" unique_id=899326379 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.63972384, -0.32627094, -0.6959171, 0, 0.90542907, -0.42449763, 0.7686048, -0.27156126, -0.5792245, -8.178825, -9.383425, -10.684447)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.6959172, 0.42449796, 0.57922435)
+
+[node name="@Node3D@42278" type="Node3D" parent="BoidsContainer" unique_id=1714196976 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.94418794, -0.20104568, -0.26094005, 0, 0.79215044, -0.6103258, 0.32940716, -0.57626224, -0.74793893, 11.496833, -19.210337, 67.852104)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.26094073, 0.6103273, 0.7479375)
+
+[node name="@Node3D@42285" type="Node3D" parent="BoidsContainer" unique_id=1312886706 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7037021, 0.56060505, -0.43649203, 0, 0.6143491, 0.78903425, 0.7104951, 0.5552451, -0.43231875, -69.6201, 24.210972, -29.076033)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.4364892, -0.7890354, 0.4323197)
+
+[node name="@Node3D@42292" type="Node3D" parent="BoidsContainer" unique_id=1086526481 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.77604985, 0.38598892, 0.49875757, 0, 0.7908357, -0.6120284, -0.63067156, -0.4749646, -0.6137279, -8.944009, -29.56444, 57.621674)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.4987576, 0.6120285, 0.61372787)
+
+[node name="@Node3D@42299" type="Node3D" parent="BoidsContainer" unique_id=425538248 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.95706224, 0.1379015, 0.25498015, 0, 0.87959915, -0.47571564, -0.28988218, -0.4552895, -0.8418312, 25.402895, -23.512754, 37.92363)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.25498068, 0.47571602, 0.8418308)
+
+[node name="@Node3D@42306" type="Node3D" parent="BoidsContainer" unique_id=856977846 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.5405445, 0.46306565, -0.7024115, 0, 0.8348967, 0.5504067, 0.84131545, 0.29751933, -0.45129883, 6.227231, 8.673497, -6.474054)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.7024114, -0.5504067, 0.45129886)
+
+[node name="@Node3D@42313" type="Node3D" parent="BoidsContainer" unique_id=1780289487 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.042076517, -0.0043067974, 0.99910504, 0, 0.99999064, 0.004310615, -0.9991144, -0.00018137567, 0.042076122, 38.869858, 28.924389, -12.010443)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9991051, -0.004310889, -0.042076003)
+
+[node name="@Node3D@42320" type="Node3D" parent="BoidsContainer" unique_id=1068341893 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.6872614, -0.3079893, 0.6578862, 0, 0.9056677, 0.42398816, -0.72641015, 0.2913907, -0.62243044, 42.104866, -26.587812, 25.429188)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.6578854, -0.42398795, 0.6224316)
+
+[node name="@Node3D@42327" type="Node3D" parent="BoidsContainer" unique_id=1762912157 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.99355114, 0.10168871, -0.050155684, 0, 0.442348, 0.8968435, 0.113385126, 0.8910599, -0.43949535, 36.873745, -25.05718, 63.90281)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.05015683, -0.8968434, 0.43949544)
+
+[node name="@Node3D@42334" type="Node3D" parent="BoidsContainer" unique_id=166561025 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.10253623, 0.07706046, 0.9917399, 0, 0.9969948, -0.077468775, -0.9947293, 0.007943356, 0.10222809, 55.95933, -17.20762, 23.209883)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.99173987, 0.07746813, -0.10222849)
+
+[node name="@Node3D@42341" type="Node3D" parent="BoidsContainer" unique_id=1134884311 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.92469954, -0.24573465, -0.2907667, 0, 0.7637731, -0.64548486, 0.38069776, -0.59687954, -0.7062606, 9.042851, -15.303925, 63.238743)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.29076672, 0.645485, 0.7062605)
+
+[node name="@Node3D@42348" type="Node3D" parent="BoidsContainer" unique_id=529015560 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.33865094, -0.116505094, -0.9336713, 0, 0.9923045, -0.123821445, 0.94091207, -0.041932248, -0.33604485, 47.29131, -17.761839, 48.599953)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9336709, 0.1238208, 0.3360461)
+
+[node name="@Node3D@42355" type="Node3D" parent="BoidsContainer" unique_id=800506781 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.86995333, 0.26261026, 0.41739312, 0, 0.8464091, -0.5325332, -0.49313402, 0.46327907, 0.7363364, 55.994137, 2.933734, -25.80731)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.41739392, 0.53253263, -0.7363364)
+
+[node name="@Node3D@42362" type="Node3D" parent="BoidsContainer" unique_id=575214046 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.12450957, -0.24458432, -0.9616007, 0, 0.96914214, -0.2465025, 0.99221843, 0.030691922, 0.12066747, 25.095312, 1.3474262, 1.7997977)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.96160066, 0.24650268, -0.12066758)
+
+[node name="@Node3D@42369" type="Node3D" parent="BoidsContainer" unique_id=1605629739 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9048606, -0.099765584, 0.41385275, 0, 0.97215176, 0.23435217, -0.42570797, 0.21205606, -0.87966186, 19.377264, 18.135433, -39.95394)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.41385219, -0.23435166, 0.8796623)
+
+[node name="@Node3D@42376" type="Node3D" parent="BoidsContainer" unique_id=883064226 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.69950366, -0.60672915, -0.3775901, 0, 0.5283722, -0.84901273, 0.714629, -0.59388757, -0.36959827, 9.668457, -0.96385354, 69.49031)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.37759048, 0.84901285, 0.369598)
+
+[node name="@Node3D@42383" type="Node3D" parent="BoidsContainer" unique_id=1078571792 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7557526, 0.39399517, 0.5230734, 0, 0.79875946, -0.6016505, -0.6548572, -0.45469892, -0.6036646, -12.228032, -32.674686, 54.394054)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.52307326, 0.6016513, 0.6036638)
+
+[node name="@Node3D@42390" type="Node3D" parent="BoidsContainer" unique_id=237321530 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9754561, -0.17709987, -0.13084704, 0, 0.5942358, -0.8042909, 0.2201938, -0.7845505, -0.57965094, 12.499514, -28.923082, 62.827393)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.13084678, 0.80429125, 0.5796505)
+
+[node name="@Node3D@42397" type="Node3D" parent="BoidsContainer" unique_id=720141612 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.900177, -0.30826882, 0.30765513, 0, 0.70640194, 0.7078109, -0.43552423, -0.6371551, 0.6358867, -71.01508, 11.409732, 30.179386)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.30765253, -0.7078115, -0.63588744)
+
+[node name="@Node3D@42404" type="Node3D" parent="BoidsContainer" unique_id=743259594 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.6100775, 0.433645, 0.6631421, 0, 0.8369395, -0.54729533, -0.79234177, -0.3338926, -0.5105979, -18.525343, -37.146217, 47.855602)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.6631409, 0.5472959, 0.5105989)
+
+[node name="@Node3D@42411" type="Node3D" parent="BoidsContainer" unique_id=1568100808 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.80453897, 0.15731165, 0.5726867, 0, 0.96428156, -0.26487908, -0.59389985, -0.21310554, -0.7758021, 30.87267, -28.993357, 43.135777)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.5726876, 0.26487976, 0.7758013)
+
+[node name="@Node3D@42418" type="Node3D" parent="BoidsContainer" unique_id=656320633 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.4493856, -0.29210457, 0.84423184, 0, 0.94503087, 0.32698107, -0.89333785, 0.14694059, -0.42468327, 38.79461, -32.584522, 33.14055)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.8442322, -0.32697913, 0.42468423)
+
+[node name="@Node3D@42425" type="Node3D" parent="BoidsContainer" unique_id=1377253433 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.3895866, 0.6712051, 0.63063926, 0, 0.6847408, -0.7287867, -0.9209898, 0.28392553, 0.26676583, 10.352889, -31.133482, -1.341502)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.6306388, 0.72878724, -0.2667657)
+
+[node name="@Node3D@42432" type="Node3D" parent="BoidsContainer" unique_id=1901926117 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.47285905, -0.68394655, -0.5555371, 0, 0.6304768, -0.7762081, 0.8811381, 0.36703703, 0.29812664, 17.4176, -52.95062, 24.923079)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.55553615, 0.7762088, -0.29812664)
+
+[node name="@Node3D@42439" type="Node3D" parent="BoidsContainer" unique_id=790843156 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.93656695, 0.2610977, 0.23381697, 0, 0.6671168, -0.7449531, -0.35048878, -0.6976985, -0.62479955, 15.606637, -21.236921, -25.518896)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.23381704, 0.74495333, 0.6247993)
+
+[node name="@Node3D@42446" type="Node3D" parent="BoidsContainer" unique_id=1540667343 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.6384354, 0.399015, -0.65816957, 0, 0.8551262, 0.51841986, 0.7696754, 0.33097762, -0.54594284, 47.00739, -17.317818, 11.476018)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.6581701, -0.5184194, 0.5459427)
+
+[node name="@Node3D@42453" type="Node3D" parent="BoidsContainer" unique_id=442570507 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.97631836, 0.17040516, 0.13328357, 0, 0.6160875, -0.7876777, -0.2163387, -0.7690242, -0.60149753, 20.790861, -12.47611, -27.004856)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.13328452, 0.7876775, 0.6014976)
+
+[node name="@Node3D@42460" type="Node3D" parent="BoidsContainer" unique_id=976577025 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.5698315, -0.0003448247, -0.82176155, 0, 0.99999994, -0.00041961644, 0.8217616, -0.00023911065, -0.56983143, 53.401505, -23.645359, 55.82156)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.82176197, 0.00041925788, 0.56983066)
+
+[node name="@Node3D@42467" type="Node3D" parent="BoidsContainer" unique_id=767148579 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.81399393, -0.27079, 0.5138936, 0, 0.8846913, 0.46617737, -0.58087337, 0.37946555, -0.72013336, 37.73118, -26.046276, 17.320341)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.5138948, -0.46617764, 0.72013235)
+
+[node name="@Node3D@42474" type="Node3D" parent="BoidsContainer" unique_id=966893278 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.36149523, 0.3999582, -0.8422319, 0, 0.9033199, 0.4289676, 0.93237394, 0.15506974, -0.32654583, 51.755875, -14.785783, 70.68519)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.8422332, -0.4289676, 0.3265425)
+
+[node name="@Node3D@42481" type="Node3D" parent="BoidsContainer" unique_id=1422328780 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.28475535, 0.3037148, -0.90921485, 0, 0.9484818, 0.31683156, 0.9586002, -0.09021948, 0.27008528, 7.7358494, 28.841242, -5.699563)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9092149, -0.31683138, -0.27008554)
+
+[node name="@Node3D@42488" type="Node3D" parent="BoidsContainer" unique_id=1683042700 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.39734873, -0.25340325, 0.8819868, 0, 0.96111786, 0.27613837, -0.9176677, 0.10972323, -0.38189897, 31.414143, 16.084524, -19.06741)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.8819869, -0.27613822, 0.38189888)
+
+[node name="@Node3D@42495" type="Node3D" parent="BoidsContainer" unique_id=1210448265 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.96143353, -0.10137844, 0.25567153, 0, 0.92958856, 0.3685989, -0.2750373, 0.35438335, -0.8937376, 15.778551, 29.186262, -27.588135)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.25567117, -0.36859882, 0.89373773)
+
+[node name="@Node3D@42502" type="Node3D" parent="BoidsContainer" unique_id=1806847708 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.6436624, -0.761197, -0.079232864, 0, 0.10353048, -0.9946263, 0.7653095, -0.64020354, -0.06663868, -21.973013, -16.282427, 59.928455)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.07923238, 0.9946263, 0.06663956)
+
+[node name="@Node3D@42509" type="Node3D" parent="BoidsContainer" unique_id=143372217 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9963631, -0.063136674, -0.057221554, 0, 0.67154485, -0.74096394, 0.08520883, -0.73826915, -0.6691025, 7.046928, -16.664614, 62.018425)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.05722151, 0.74096334, 0.6691032)
+
+[node name="@Node3D@42516" type="Node3D" parent="BoidsContainer" unique_id=1937637087 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.44553167, -0.25521347, 0.8581186, 0, 0.95850664, 0.28506994, -0.8952661, 0.1270077, -0.42704508, 49.04989, -21.622885, 30.237745)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.8581185, -0.28507015, 0.4270452)
+
+[node name="@Node3D@42523" type="Node3D" parent="BoidsContainer" unique_id=678434320 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7392674, -0.20624357, 0.6410516, 0, 0.9519458, 0.30626655, -0.67341197, 0.22641289, -0.70374244, 36.334885, -19.493105, 28.444845)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.64105225, -0.30626598, 0.70374227)
+
+[node name="@Node3D@42530" type="Node3D" parent="BoidsContainer" unique_id=1462742369 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.86602396, -0.2545035, 0.4303841, 0, 0.86076385, 0.5090045, -0.5000025, 0.44081002, -0.74544215, -5.909166, 13.394624, -15.507288)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.43038407, -0.5090044, 0.74544215)
+
+[node name="@Node3D@42537" type="Node3D" parent="BoidsContainer" unique_id=412161336 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.9855041, -0.12107786, 0.11883535, 0, 0.70046675, 0.71368504, -0.16965167, -0.7033395, 0.69031286, -70.63713, 8.065797, 26.114445)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.118832335, -0.71368545, -0.690313)
+
+[node name="@Node3D@42544" type="Node3D" parent="BoidsContainer" unique_id=269249605 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.60125893, 0.0894373, -0.7940332, 0, 0.9937162, 0.11192895, 0.79905427, 0.06729827, -0.5974808, 59.215313, -19.331413, 69.56422)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.7940327, -0.111929, 0.59748137)
+
+[node name="@Node3D@42551" type="Node3D" parent="BoidsContainer" unique_id=438358597 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.6124769, 0.32361713, -0.72121006, 0, 0.91236, 0.4093888, 0.7904885, -0.25074118, 0.55879945, -62.88452, 5.5648947, 16.847088)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.7212105, -0.409389, -0.55879885)
+
+[node name="@Node3D@42558" type="Node3D" parent="BoidsContainer" unique_id=908910228 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.48116115, 0.8223573, -0.30366507, 0, 0.34639964, 0.93808705, 0.87663215, 0.45137104, -0.16667405, -16.378815, 36.86348, -6.6333838)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.30366495, -0.93808705, 0.16667426)
+
+[node name="@Node3D@42565" type="Node3D" parent="BoidsContainer" unique_id=569912303 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.43433422, 0.21734314, -0.87413704, 0, 0.9704528, 0.24129082, 0.90075177, 0.10480086, -0.42150086, 50.25509, -20.02714, 64.73313)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.87413675, -0.24129048, 0.42150182)
+
+[node name="@Node3D@42572" type="Node3D" parent="BoidsContainer" unique_id=641809173 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9823754, -0.092903756, 0.16219535, 0, 0.8677341, 0.49702877, -0.18691826, 0.48826885, -0.85244066, 17.389956, 39.040276, -14.102972)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.16219476, -0.49703026, 0.85243994)
+
+[node name="@Node3D@42579" type="Node3D" parent="BoidsContainer" unique_id=901662473 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.1036163, 0.14848742, 0.98347086, 0, 0.98879325, -0.149291, -0.99461734, -0.01546898, -0.10245509, -0.6212367, 14.0038595, -24.747444)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9834711, 0.14929079, 0.10245446)
+
+[node name="@Node3D@42586" type="Node3D" parent="BoidsContainer" unique_id=1520118493 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.994148, -0.0662629, -0.08531663, 0, 0.7897758, -0.6133956, 0.108026385, 0.60980594, 0.7851541, -14.465153, -20.732729, 17.784334)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.085316785, 0.6133953, -0.7851543)
+
+[node name="@Node3D@42593" type="Node3D" parent="BoidsContainer" unique_id=1095933584 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.6135985, -0.37313753, -0.6958915, 0, 0.88130146, -0.47255442, 0.789618, 0.28995875, 0.5407653, -3.0475202, -1.5686443, 1.8422853)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.69589156, 0.47255448, -0.5407654)
+
+[node name="@Node3D@42600" type="Node3D" parent="BoidsContainer" unique_id=51964989 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9878113, -0.13541758, -0.076751776, 0, 0.49308622, -0.86998045, 0.15565589, -0.85937655, -0.48707616, 6.1019816, -10.930255, 64.95186)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.07675182, 0.8699796, 0.48707768)
+
+[node name="@Node3D@42607" type="Node3D" parent="BoidsContainer" unique_id=1483444161 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.44897082, -0.02406179, -0.8932224, 0, 0.99963737, -0.026928416, 0.8935464, 0.012090073, 0.448808, 30.317028, -2.5828447, -4.276595)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.8932224, 0.026928404, -0.44880804)
+
+[node name="@Node3D@42614" type="Node3D" parent="BoidsContainer" unique_id=1857306731 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.72811055, -0.62717247, -0.27660364, 0, 0.40353018, -0.91496634, 0.68545955, 0.6661967, 0.2938146, -17.68201, -37.212677, 8.939684)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.27660307, 0.91496634, -0.29381508)
+
+[node name="@Node3D@42621" type="Node3D" parent="BoidsContainer" unique_id=1426030300 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.18144803, 0.5069217, -0.8426785, 0, 0.8569026, 0.5154784, 0.9834005, -0.09353253, 0.15548329, 49.607964, -21.252922, 53.732178)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.8426782, -0.51547873, -0.15548305)
+
+[node name="@Node3D@42628" type="Node3D" parent="BoidsContainer" unique_id=628566395 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9844642, 0.12720619, 0.12103176, 0, 0.6893057, -0.7244705, -0.17558502, -0.7132154, -0.6785968, 9.33891, -29.011356, 53.108734)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.12103204, 0.72447026, 0.6785971)
+
+[node name="@Node3D@42635" type="Node3D" parent="BoidsContainer" unique_id=1237018619 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.8483269, -0.05136696, 0.5269753, 0, 0.9952828, 0.09701529, -0.5294728, 0.08230068, -0.84432524, 11.056425, 38.23781, -33.72308)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.5269753, -0.09701624, 0.8443251)
+
+[node name="@Node3D@42642" type="Node3D" parent="BoidsContainer" unique_id=1753654799 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.5758608, -0.039222196, 0.81660634, 0, 0.9988485, 0.04797542, -0.81754774, 0.027627164, -0.5751977, 42.954178, -29.00082, 43.37012)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.81660664, -0.047975753, 0.5751973)
+
+[node name="@Node3D@42649" type="Node3D" parent="BoidsContainer" unique_id=2038487232 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.92278516, 0.024713485, 0.38452145, 0, 0.997941, -0.06413842, -0.38531482, -0.05918598, -0.92088515, 27.381159, -19.260813, 28.551165)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.38452184, 0.064137876, 0.9208851)
+
+[node name="@Node3D@42656" type="Node3D" parent="BoidsContainer" unique_id=189626319 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.06785238, -0.30977032, 0.9483872, 0, 0.9505779, 0.31048587, -0.9976954, -0.021067204, 0.06449897, 51.529705, -32.182, 64.746864)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.94838756, -0.31048483, -0.06449949)
+
+[node name="@Node3D@42663" type="Node3D" parent="BoidsContainer" unique_id=1962793759 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.98060316, 0.096354134, 0.17068487, 0, 0.87082475, -0.4915935, -0.19600369, 0.4820581, 0.8539336, 63.940186, -12.932767, -19.996672)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.17068325, 0.49159318, -0.8539341)
+
+[node name="@Node3D@42670" type="Node3D" parent="BoidsContainer" unique_id=1748792181 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.45753208, -0.47627416, 0.75088435, 0, 0.8444559, 0.5356251, -0.8891931, 0.24506566, -0.38636565, 33.07895, 34.093304, -26.888092)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.75088364, -0.5356259, 0.38636595)
+
+[node name="@Node3D@42677" type="Node3D" parent="BoidsContainer" unique_id=1070964457 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7183476, 0.4612841, -0.5207627, 0, 0.7485617, 0.6630652, 0.6956844, 0.4763113, -0.5377275, 8.381524, 11.621729, 6.886202)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.52076244, -0.66306525, 0.5377276)
+
+[node name="@Node3D@42684" type="Node3D" parent="BoidsContainer" unique_id=1217118122 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.41402414, 0.127527, -0.9012884, 0, 0.9901375, 0.14009863, 0.9102658, 0.058004223, -0.40994087, 8.785261, -64.48466, 18.797005)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.901288, -0.14010106, 0.40994108)
+
+[node name="@Node3D@42691" type="Node3D" parent="BoidsContainer" unique_id=406277765 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.14793241, 0.37510917, -0.91510063, 0, 0.92528105, 0.37928224, 0.98899746, 0.056108136, -0.13687906, 46.775513, -20.961243, 55.421276)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.9151006, -0.37928256, 0.13687803)
+
+[node name="@Node3D@42698" type="Node3D" parent="BoidsContainer" unique_id=1287684616 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.99779284, -0.0056853155, 0.066160165, 0, 0.9963281, 0.08561707, -0.06640399, 0.085428104, -0.99412906, 18.106546, 41.719097, 1.620487)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.06615937, -0.08561773, 0.994129)
+
+[node name="@Node3D@42705" type="Node3D" parent="BoidsContainer" unique_id=1230317474 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9967592, -0.067874484, -0.043176565, 0, 0.53673124, -0.8437532, 0.08044354, -0.8410187, -0.53499186, 5.2513375, -15.541072, 64.03298)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.04317689, 0.8437542, 0.5349904)
+
+[node name="@Node3D@42712" type="Node3D" parent="BoidsContainer" unique_id=1946041339 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.038227495, -0.20735243, 0.97751915, 0, 0.9782342, 0.2075041, -0.99926907, -0.007932361, 0.03739544, 37.280937, -42.466534, 32.370144)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9775194, -0.2075027, -0.03739598)
+
+[node name="@Node3D@42719" type="Node3D" parent="BoidsContainer" unique_id=101106453 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.13957989, 0.42171934, -0.89591867, 0, 0.9047757, 0.42588845, 0.99021083, -0.059445463, 0.12628849, 13.051924, -64.63025, 14.354749)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.8959179, -0.42589003, -0.12628838)
+
+[node name="@Node3D@42726" type="Node3D" parent="BoidsContainer" unique_id=1708084832 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.28022587, 0.35906345, -0.89025104, 0, 0.9274084, 0.37405014, 0.9599341, 0.10481852, -0.25988385, -20.822323, 10.85829, -6.6688247)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.8902509, -0.37405026, 0.2598839)
+
+[node name="@Node3D@42733" type="Node3D" parent="BoidsContainer" unique_id=829056994 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.98444957, -0.11969093, -0.12858108, 0, 0.7319578, -0.68134993, 0.17566735, 0.6707547, 0.7205755, -14.777239, -13.892415, 27.636148)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.12858118, 0.6813494, -0.72057617)
+
+[node name="@Node3D@42740" type="Node3D" parent="BoidsContainer" unique_id=1485657348 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9997406, -0.0032543975, 0.022541068, 0, 0.98973787, 0.14289476, -0.022774786, 0.14285769, -0.98948115, 19.773937, 43.55311, 13.553618)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.022541907, -0.14289536, 0.9894811)
+
+[node name="@Node3D@42747" type="Node3D" parent="BoidsContainer" unique_id=176249784 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.90974814, 0.16761109, -0.3798221, 0, 0.91488, 0.40372592, 0.4151606, 0.36728892, -0.8323104, -19.605175, 13.556189, -33.67813)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.3798212, -0.40372592, 0.83231074)
+
+[node name="@Node3D@42754" type="Node3D" parent="BoidsContainer" unique_id=204415954 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.55110145, 0.34766927, -0.75856, 0, 0.9090666, 0.4166507, 0.83443826, 0.22961679, -0.50098795, -61.068344, 12.410438, -33.829563)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.75856006, -0.416651, 0.5009875)
+
+[node name="@Node3D@42761" type="Node3D" parent="BoidsContainer" unique_id=1439234324 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.97581846, 0.10475977, 0.19184291, 0, 0.8776682, -0.47926876, -0.21858251, -0.4676793, -0.85644484, 23.64686, -22.316303, 32.299347)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.19184309, 0.47926992, 0.8564442)
+
+[node name="@Node3D@42768" type="Node3D" parent="BoidsContainer" unique_id=373733396 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.92992014, -0.22145882, -0.29360592, 0, 0.7983598, -0.6021807, 0.36776137, 0.55998003, 0.7424109, -12.645815, -10.6609955, 17.60739)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.29360586, 0.60218006, -0.74241143)
+
+[node name="@Node3D@42775" type="Node3D" parent="BoidsContainer" unique_id=2092110989 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7046766, 0.577683, 0.4119625, 0, 0.5806144, -0.8141786, -0.70952857, -0.5737326, -0.4091454, -4.0752916, -18.05834, 63.28266)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.41196236, 0.8141792, 0.40914452)
+
+[node name="@Node3D@42782" type="Node3D" parent="BoidsContainer" unique_id=658661995 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.48519024, 0.35774356, -0.7978784, 0, 0.9124777, 0.40912634, 0.87440854, 0.1985041, -0.44272533, 50.09173, -11.289853, 6.1543093)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.7978786, -0.4091261, 0.44272518)
+
+[node name="@Node3D@42789" type="Node3D" parent="BoidsContainer" unique_id=507111619 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.96896654, -0.16716856, -0.18209478, 0, 0.7366535, -0.67627037, 0.2471919, 0.65528333, 0.7137926, 16.32699, -49.792908, -4.2168965)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.1820951, 0.6762712, -0.7137917)
+
+[node name="@Node3D@42796" type="Node3D" parent="BoidsContainer" unique_id=851492162 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9998029, 0.011790556, 0.01597221, 0, 0.8045369, -0.5939025, -0.019852677, -0.59378546, -0.8043783, 18.444784, -20.863716, 43.390385)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.015972082, 0.59390175, 0.804379)
+
+[node name="@Node3D@42803" type="Node3D" parent="BoidsContainer" unique_id=1782935406 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.11803054, -0.42683825, -0.8965924, 0, 0.9029036, -0.4298429, 0.99301, -0.050734583, -0.10657021, 24.174969, 2.4432926, 6.1955137)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.89659226, 0.42984322, 0.10657016)
+
+[node name="@Node3D@42810" type="Node3D" parent="BoidsContainer" unique_id=1583919957 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.32574058, 0.32373953, 0.888305, 0, 0.9395488, -0.34241512, -0.9454592, 0.1115385, 0.30604917, 48.68953, 1.2313462, -33.469723)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.88830537, 0.34241533, -0.30604807)
+
+[node name="@Node3D@42817" type="Node3D" parent="BoidsContainer" unique_id=803118325 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.2757045, 0.3240523, -0.90497357, 0, 0.94146234, 0.33711818, 0.96124244, 0.092945, -0.2595654, -2.7667203, 8.766394, -7.4962826)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.90497345, -0.33711857, 0.2595654)
+
+[node name="@Node3D@42824" type="Node3D" parent="BoidsContainer" unique_id=1001696748 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.9999771, 0.0030425473, 0.0060442667, 0, 0.8932172, -0.44962537, -0.0067668497, 0.4496151, 0.89319676, -1.5408717, -7.103656, 12.700756)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.0060443217, 0.44962567, -0.89319664)
+
+[node name="@Node3D@42831" type="Node3D" parent="BoidsContainer" unique_id=1706374383 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7051581, 0.39122868, -0.5913478, 0, 0.834, 0.5517645, 0.7090501, 0.3890812, -0.58810186, 12.393111, 2.459416, 7.0555997)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.59134775, -0.55176437, 0.58810186)
+
+[node name="@Node3D@42838" type="Node3D" parent="BoidsContainer" unique_id=587062562 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.814543, 0.3720382, 0.4450925, 0, 0.7672643, -0.641331, -0.5801032, -0.5223917, -0.6249698, -10.752632, -34.91927, 52.371517)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.44509205, 0.64133155, 0.6249695)
+
+[node name="@Node3D@42845" type="Node3D" parent="BoidsContainer" unique_id=2011618625 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9033612, -0.07096718, 0.4229683, 0, 0.9862147, 0.16547075, -0.42888054, 0.14947985, -0.8909081, 17.130447, 7.920185, -36.301365)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.42296708, -0.16547048, 0.8909087)
+
+[node name="@Node3D@42852" type="Node3D" parent="BoidsContainer" unique_id=1121240252 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.6489467, 0.40160707, 0.6462042, 0, 0.84933674, -0.5278513, -0.76083374, -0.34254736, -0.55117434, -26.009037, -27.055025, 56.79602)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.6462036, 0.5278509, 0.5511754)
+
+[node name="@Node3D@42859" type="Node3D" parent="BoidsContainer" unique_id=1506575403 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9046315, 0.27983963, 0.32145232, 0, 0.75423837, -0.6566006, -0.4261946, -0.59398156, -0.6823078, 1.0944947, -33.893425, 53.446766)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.32145253, 0.6566006, 0.68230784)
+
+[node name="@Node3D@42866" type="Node3D" parent="BoidsContainer" unique_id=797082345 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.13121797, -0.14185588, 0.9811517, 0, 0.9897092, 0.14309314, -0.9913535, -0.01877639, 0.12986763, -21.79721, -52.872486, 33.60308)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.9811514, -0.14309499, -0.12986828)
+
+[node name="@Node3D@42873" type="Node3D" parent="BoidsContainer" unique_id=1963299933 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.8604609, -0.32099766, -0.39568624, 0, 0.77659154, -0.6300044, 0.50951654, -0.5420942, -0.66822666, 14.817334, -12.663714, 70.20996)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.39568684, 0.6300056, 0.66822517)
+
+[node name="@Node3D@42880" type="Node3D" parent="BoidsContainer" unique_id=395939376 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.4637671, -0.60774815, 0.6446411, 0, 0.72762114, 0.6859792, -0.8859571, 0.31813458, -0.33744675, 38.83492, -5.8974085, 15.340398)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.64464056, -0.6859797, 0.3374469)
+
+[node name="@Node3D@42887" type="Node3D" parent="BoidsContainer" unique_id=992375472 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.9977687, 0.05265465, -0.04104804, 0, 0.61482143, 0.78866637, 0.06676415, 0.78690666, -0.61344963, -16.979067, 34.452606, -25.663908)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.041047666, -0.7886662, 0.6134498)
+
+[node name="@Node3D@42894" type="Node3D" parent="BoidsContainer" unique_id=1325666203 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.48105332, -0.20587239, 0.8521762, 0, 0.9720367, 0.23482881, -0.87669134, 0.11296518, -0.4676015, 41.914734, -23.163774, 34.61991)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.85217667, -0.23482846, 0.46760076)
+
+[node name="@Node3D@42901" type="Node3D" parent="BoidsContainer" unique_id=1100014465 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.7394411, 0.3926644, 0.5468468, 0, 0.81228393, -0.5832621, -0.67322123, -0.4312879, -0.6006362, -3.9368691, -31.328012, 55.402447)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.5468466, 0.5832612, 0.6006373)
+
+[node name="@Node3D@42908" type="Node3D" parent="BoidsContainer" unique_id=261759680 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.9205144, 0.030944254, 0.38948113, 0, 0.9968587, -0.07920037, -0.39070842, 0.072905086, 0.91762286, 12.700223, -6.877466, 32.832355)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.389481, 0.0792002, -0.9176229)
+
+[node name="@Node3D@42915" type="Node3D" parent="BoidsContainer" unique_id=1496358678 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.6620648, 0.0020791453, 0.74944365, 0, 0.9999961, -0.002774241, -0.7494466, 0.0018367273, 0.6620622, 31.14534, 3.6874783, 31.124035)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.7494439, 0.0027742698, -0.6620621)
+
+[node name="@Node3D@42922" type="Node3D" parent="BoidsContainer" unique_id=1049490312 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.29042518, -0.546927, -0.78519034, 0, 0.8205583, -0.57156265, 0.9568977, 0.1659962, 0.2383108, -10.901315, 4.272377, -7.8782043)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.7851902, 0.57156295, -0.2383109)
+
+[node name="@Node3D@42929" type="Node3D" parent="BoidsContainer" unique_id=392879410 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.6810981, 0.4208812, 0.5991364, 0, 0.8182775, -0.5748234, -0.7321922, -0.3915111, -0.5573272, -17.22404, -31.090929, 54.61484)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.5991373, 0.5748237, 0.5573259)
+
+[node name="@Node3D@42936" type="Node3D" parent="BoidsContainer" unique_id=328629902 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(0.93600297, 0.022763522, 0.35125527, 0, 0.9979066, -0.06467054, -0.35199213, 0.06053182, 0.9340436, 15.480632, -13.735559, 25.327284)
+script = ExtResource("4_o6xl0")
+direction = Vector3(-0.3512556, 0.06467079, -0.93404347)
+
+[node name="@Node3D@42943" type="Node3D" parent="BoidsContainer" unique_id=1044273159 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.26048312, 0.28575906, -0.92222035, 0, 0.9551952, 0.29597664, 0.9654784, 0.07709692, -0.24881221, -5.652079, 27.952164, -7.547506)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.92222023, -0.29597697, 0.24881221)
+
+[node name="@Node3D@42950" type="Node3D" parent="BoidsContainer" unique_id=1309562466 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.35623568, 0.387417, -0.85029656, 0, 0.9099958, 0.41461748, 0.93439615, 0.14770155, -0.32417297, -4.300369, 24.436413, 2.0962384)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.85029674, -0.4146172, 0.3241729)
+
+[node name="@Node3D@42957" type="Node3D" parent="BoidsContainer" unique_id=1540042279 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(-0.17222983, 0.10963823, -0.9789364, 0, 0.9937867, 0.11130143, 0.98505676, 0.019169427, -0.17115973, 10.018841, -61.43267, 16.223753)
+script = ExtResource("4_o6xl0")
+direction = Vector3(0.97893625, -0.1113017, 0.1711598)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1081578622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29824066, 0, 17.185638)
+
+[node name="CSGTorus3D" type="CSGTorus3D" parent="." unique_id=1968644158]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+use_collision = true
+inner_radius = 60.0
+outer_radius = 30.0
+sides = 64
+ring_sides = 32
+material = SubResource("ShaderMaterial_efxa6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2020801748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -129.47176, 0)
+visible = false
+use_collision = true
+size = Vector3(1000, 1, 1000)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=135377848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -26.298828, 74)
+visible = false
+use_collision = true
+radius = 9.102
+height = 226.23755
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=914078147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.012804, 25.099588, -9.07219)
+visible = false
+light_energy = 5.265
+omni_range = 80.219
+omni_attenuation = 0.105
+
+[node name="World" type="Node3D" parent="." unique_id=1000076117]
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1039545305]
+render_target_clear_mode = 2
+render_target_update_mode = 4
+
+[node name="CanvasLayer" type="CanvasLayer" parent="SubViewport" unique_id=1531527154]
+
+[node name="Control" type="TextureRect" parent="SubViewport/CanvasLayer" unique_id=891509790]
+material = SubResource("ShaderMaterial_4c57u")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_kek77")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1578434631]
+mesh = SubResource("QuadMesh_ya4ey")
